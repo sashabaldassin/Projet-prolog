@@ -1,0 +1,338 @@
+# __<u>TP Logique</u>__
+
+<hr><hr><hr>
+
+## __<u>1. Requête et base de connaissances</u>__
+
+### 1. _Introduction_
+
+Dans cette partie nous utiliserons la base de connaissance [boit.pl](boit.pl)
+
+_<u>__Question 1:__ D’après ce qui est écrit dans le fichier, est-il vrai que Vincent boit de la vodka ?</u>_
+
+Oui, il est vrai que Vincent boit de la vodka. En effet, comme tout ce qui est écrit dans le fichier est vrai, la ligne 8 ```boit(vincent, vodka).``` confirme ce fait.
+<br><br><br>
+
+_<u>__Question 2:__ Dans l’interpréteur (à droite), tapez boit(vincent, vodka). (attention au point !). Quelle est
+la réponse ?</u>_
+
+L'interpréteur nous renvoie ``true.``. Cela est bien en accord avec notre réponse à la question 1. En effet, l'interpreteur nous répond que l'affirmation poser (vincent boit de la vodka) est vrai.
+<br><br><br>
+
+_<u>__Question 3:__ D’après ce qui est écrit dans le fichier, est-il vrai qu’Otto boit de la vodka ?</u>_
+
+Dans le fichier, il n'y a aucune ligne affirmant que Otto boit de la vodka. On suppose donc que c'est faux.
+<br><br><br>
+
+_<u>__Question 4__: Tapez boit(otto, vodka). et notez la réponse de l’interpréteur.</u>_
+
+L'interpreteur nous renvoie ``false.``. En effet, comme nous l'avons vu dans la question precedente, il n'y a pas
+l'information qu'Otto boit de la vodka. Donc, on considere qu'elle n'en boit pas.
+<br>Toutes les informations doivent etre ecrite dans le fichier !
+<br><br><br>
+
+_<u>__Question 5__: Ajoutez la ligne boit(otto, vodka). au fichier et retapez la commande boit(otto, vodka)..
+La réponse de l’interpréteur a-t-elle changé ?</u>_
+
+Cette fois, l'interpreteur nous renvoie ```true.```. Nous venons, en effet de rajouter l'information que Otto boit de la vodka.
+<br><br><br>
+
+_<u>__Question 6__: Tapez boit(X, eau)., à quoi correspond la réponse de l’interpréteur ? <br>Tapez ; (plusieurs fois)
+pour avoir d’autres solutions. <br>Dans cette ligne, X représente une variable et eau une constante.
+En Prolog toutes les variables commencent par une majuscule ou par \_. Une constante en
+revanche est un nombre ou une chaîne de caractère commençant par une minuscule. Du coup,
+boit est un prédicat d’arité 2. Enfin, un fait est un prédicat appliqué à des constantes ou des
+variables.</u>_
+
+L'interpreteur nous renvoie la liste des personnes buvant de l'eau. On obtient donc :
+```prolog
+?- boit(X, eau).
+X = abdoul ;
+X = simon ;
+X = otto.
+```
+
+Vu que X est une constante (commence par une majuscule), on pose la question: "Qui boit de l'eau"
+<br><br><br>
+
+_<u>__Question 7__: Tapez boit(simon, X)., que donne l’interpréteur ?</u>_
+
+Nous posons maintenant la question "Que boit simon". On obtient donc
+```prolog
+?- boit(simon, X).
+X = eau ;
+X = cafe ;
+X = cafe.
+```
+On remarque que l'on obtient 2 fois cafe !
+Cela est normal, dans notre fichier *boit.pl*, nous avons 2 fois la ligne ```boit(simon, cafe).```
+<br><br><br>
+
+_<u>__Question 8__: En prenant exemple sur boisson, donner l’implication logique et le prédicat personne qui
+détermine si X est une personne ou non.</u>_
+
+On peut dire que X est une personne si elle peut boire une boisson Y (n'importe quelle boisson):<br>&forall; X, Y boit(Y, X) &RightArrow; Personne(Y)
+
+On a donc le predicat personne suivant:
+```personne(X) :- boit(X, _).```
+
+Lorsque l'on rentre, dans le terminal, la commande ```personne(X).``` on obtient la liste des personne presente dans le fichier. Si une personne est presente plusieurs foit dans le fichier, son nom apparaitra plusieurs fois (une pour chaque ligne).
+C'est pour cela que l'on obtient 2 fois John:
+```prolog
+?- personne(X).
+X = john ;
+X = alice ;
+X = john ;
+X = bernard ;
+X = coralie ;
+X = vincent ;
+X = alexey ;
+X = alexey ;
+X = dorotea ;
+X = manon ;
+X = melodie ;
+X = otto ;
+X = abdoul ;
+X = elodie ;
+X = caroline ;
+X = simon ;
+X = simon ;
+X = simon ;
+X = coralie ;
+X = otto ;
+X = abdoul ;
+X = vincent ;
+X = otto.
+```
+<br><br><br>
+
+---
+
+### 2. _La famille_
+Dans cette partie nous utiliserons la base de connaissance [famille.pl](famille.pl)
+
+Pour que la suite de cette sous partie soit plus facilement comprehensible, nous utiliserons la variable ```Z``` lorsque
+l'on parle des petits enfants, ```Y```  pour les enfants, et ```X``` pour la generation "actuelle"
+
+_<u>__Question 1 :__ Le prédicat mere(X, Y) signifiant « X est la mère de Y ».</u>_
+
+On peut ecrire X est la mere de Y sous la forme de la modelisation logique: 
+<br>&forall; X, Y (parent(X, Y) &and; femme(X)) &RightArrow; mere(X, Y)
+
+De plus cette phrase peut s'ecrire, sous forme de code prolog, comme:
+```prolog
+mere(X, Y) :- parent(X, Y), femme(X).
+```
+<br><br><br>
+
+
+_<u>__Question 2 :__ Les prédicats fils(X, Y) et fille(X, Y).</u>_
+
+On considere que le predicat ```fils(X, Y)``` se lit X est le fils de Y.
+On peut l'ecrire sous la forme de la modelisation logique:
+<br>&forall; X, Y (parent(X, Y) &and; homme(Y)) &RightArrow; fils(X, Y)
+
+De plus cette phrase peut s'ecrire, sous forme de code prolog, comme:
+```prolog
+fils(Y, X) :- parent(X, Y), homme(Y).
+```
+
+On considere que le predicat ```fille(X, Y)``` se lit X est la fille de Y.
+On peut l'ecrire sous la forme de la modelisation logique:
+<br>&forall; X, Y (parent(X, Y) &and; femme(Y)) &RightArrow; fille(X, Y)
+
+De plus cette phrase peut s'ecrire, sous forme de code prolog, comme:
+```prolog
+fille(Y, X) :- parent(X, Y), femme(Y).
+```
+<br><br><br>
+
+_<u>__Question 3 :__ Les prédicats grandpere(X, Y) et grandmere(X, Y).</u>_
+
+On considere que le predicat ```grandpere(X, Y)``` se lit X est le grandpere de Y.
+On peut l'ecrire sous la forme de la modelisation logique:
+<br>&forall; X, Y, Z (parent(X, Y) &and; parent(Y, Z) &and; homme(Y)) &RightArrow; grandpere(X, Y)
+
+De plus cette phrase peut s'ecrire, sous forme de code prolog, comme:
+```prolog
+grandpere(X, Z) :- parent(X, Y), parent(Y, Z), homme(X).
+```
+
+On considere que le predicat ```grandmere(X, Y)``` se lit X est la grandmere de Y.
+On peut l'ecrire sous la forme de la modelisation logique:
+<br>&forall; X, Y, Z (parent(X, Y) &and; parent(Y, Z) &and; femme(Y)) &RightArrow; grandmere(X, Y)
+
+De plus cette phrase peut s'ecrire, sous forme de code prolog, comme:
+```prolog
+grandmere(X, Z) :- parent(X, Y), parent(Y, Z), femme(Y).
+```
+<br><br><br>
+
+_<u>__Question 4 :__ Les prédicats soeur(X, Y) et frere(X, Y).</u>_
+
+On considere que le predicat ```frere(X, Y)``` se lit X est le frere de Y.
+On peut l'ecrire sous la forme de la modelisation logique:
+<br>&forall; X, Y, Z (parent(X, Y) &and; parent(X, Z)&and; Y&ne;Z &and; homme(Y)) &RightArrow; frere(X, Y)
+
+De plus cette phrase peut s'ecrire, sous forme de code prolog, comme:
+```prolog
+frere(Y1, Y2) :- parent(X, Y1), parent(X, Y2), Y1\==Y2, homme(X).
+```
+
+On considere que le predicat ```soeur(X, Y)``` se lit X est la soeur de Y.
+On peut l'ecrire sous la forme de la modelisation logique:
+<br>&forall; X, Y, Z (parent(X, Y) &and; parent(X, Z) &and; Y&ne;Z &and; femme(Y)) &RightArrow; soeur(X, Y)
+
+De plus cette phrase peut s'ecrire, sous forme de code prolog, comme:
+```prolog
+soeur(Y1, Y2) :- parent(X, Y1), parent(X, Y2), Y1\==Y2, femme(Y).
+```
+<br><br><br>
+
+_<u>__Question 5 :__ Les prédicats cousin(X, Y) et cousine(X, Y).</u>_
+
+On considere que le predicat ```cousin(X, Y)``` se lit X est le cousin de Y.
+
+On distingue 2 cas:
+
+1. Le cousin est le fils du frere d'un de ses parents
+2. Le cousin est le fils de la soeur d'un de ses parents
+
+Dans le premier cas, on peut l'ecrire sous la forme de la modelisation logique:
+<br>&forall; X, Y, Z, T (parent(Y, X) &and; frere(Z, Y) &and; fils(T, Z) &RightArrow; frere(X, Y)
+<br>Dans le second cas, on obtient:
+<br>&forall; X, Y, Z, T (parent(Y, X) &and; soeur(Z, Y) &and; fils(T, Z) &RightArrow; frere(X, Y)
+
+On se trouve donc dans le cas 1 OU dans le cas 2. ***On represente cela dans un code prolog par une nouvelle ligne correspondant au meme predicat.***
+
+On ecirt donc cette phrase, sous forme de code prolog, comme:
+```prolog
+cousin(Y1, Y2) :- parent(X2, Y2), frere(X2, X1), fils(Y1, X1).
+cousin(Y1, Y2) :- parent(X2, Y2), soeur(X2, X1), fils(Y1, X1).
+```
+
+On considere que le predicat ```cousine(X, Y)``` se lit X est la cousine de Y.
+
+On distingue 2 cas:
+
+1. La cousine est la fille du frere d'un de ses parents
+2. La cousine est la fille de la soeur d'un de ses parents
+
+Dans le premier cas, on peut l'ecrire sous la forme de la modelisation logique:
+<br>&forall; X, Y, Z, T (parent(Y, X) &and; frere(Z, Y) &and; fille(T, Z) &RightArrow; frere(X, Y)
+<br>Dans le second cas, on obtient:
+<br>&forall; X, Y, Z, T (parent(Y, X) &and; soeur(Z, Y) &and; fille(T, Z) &RightArrow; frere(X, Y)
+
+On se trouve donc dans le cas 1 OU dans le cas 2. 
+
+De plus cette phrase peut s'ecrire, sous forme de code prolog, comme:
+```prolog
+cousine(Y1, Y2) :- parent(X2, Y2), frere(X2, X1), fille(Y1, X1).
+cousine(Y1, Y2) :- parent(X2, Y2), soeur(X2, X1), fille(Y1, X1).
+```
+<br><br><br>
+
+_<u>__Question 6 :__ . Déterminer toutes les relations de parenté et dessiner avec l’application de votre choix (Google
+draw par exemple) le(s) arbre(s) généalogique(s) que vous trouvez dans les données.</u>_
+
+Nous avons trouver 2 arbres genealogique:
+1. Le premier arbre est le fichier [famille1.pdf](famille1.pdf)
+2. Le second arbre est le fichier [famille2.pdf](Famille2.pdf)
+<br><br><br>
+
+---
+
+### 3. _La fin de la solitude_
+Dans cette partie nous utiliserons la base de connaissance [solitude.pl](solitude.pl)
+
+Pour que la suite de cette sous partie soit plus facilement comprehensible, nous utiliserons les variables ```I1```, ```N1```, ```T1```, ```C1``` et ```A1``` lorsque
+l'on parle de la personne qui est en relation avec la 2eme, qui elle sera representer par les variable ```I2```, ```N2```, ```T2```, ```C2``` et ```A2```. 
+Nous gardons les notation de l'ennoncer (chaque lettre represente la meme chose)
+
+_<u>__Question 1 :__ Donner un ensemble de faits représentant le fichier des candidats.</u>_
+
+Nous avons cree un base de connaissance contenant 93 personnes.
+
+Pour ce faire, nous avons recuperer l'ensemble des noms des etudiants inscrit au cours d'anglais et etant en Licence d'Informatique en 2023-2024.
+Nous avons mis l'ensemble de ces noms dans un fichier [google Sheet](https://docs.google.com/spreadsheets/d/16dvMJ5c0fMaGY-aORFeC5Z-8Ruc55MKc5CaVczs5O0E/edit?usp=sharing). Nous avons ensuite concatener le nom (en minuscule) et le Prenom en nom propre pour obtenir par exemple pour BALSASSIN SASHA &rightarrow; baldassinSasha.
+
+Dans la feuille "choix", nous avons ecrit l'ensemble des choix possible pour la taille, l'age, la couleur de cheveux, les gouts musicale, literaire et sportive.
+
+Enfin, nous assignons de maniere aleatoire grace a google app Script, a chaque etudiant, des caracteristiques, des preferences et des gouts.
+
+La derniere etape est de cree les predicats pour chacune des lignes. (on utilise la fonction concatener) On a plus qu'a copier coller la base de connaissance dans un fichier .pl
+<br><br><br>
+
+_<u>__Question 2 :__ Écrire les règles définissant convient-physiquement(X, Y) et ont-memes-gouts(X, Y).</u>_
+
+Commencons par le predicat ```ont-memes-gouts(X, Y)```, qui peut etre lu comme X a les memes gouts que Y.
+Cela signifie que 2 personne ont les memes gout musicaux, literaire et sportif.<br>
+On peut l'ecrire sous forme de modelisation logique:<br>
+&forall; X, Y ((gout(X, M1, L1, S1) &and; gout(Y, M2, L2, S2)) &and; I1&ne;I2 &and; M1=M2 &and; L1=L2 &and; S1=S2) &RightArrow; ont-memes-gouts(X, Y)
+
+Cela nous permets donc de trouver le code prolog suivant:
+```prolog
+ontMemesGouts(I1, I2) :- gout(I1, M1, L1, S1), gout(I2, M2, L2, S2), I1\==I2, M1==M2, L1==L2, S1==S2.
+```
+
+Cela nous permets de recuperer les identifiants des personnes, si l'on veut recuperer le nom des personnes il fait rajouter ```personne(I1, N1, _, _, _), personne(I2, N2, _, _, _), ``` au debut du predicat et changer la signature en ```ontMemesGouts(N1, N2)```<br>
+On obtient donc:
+```prolog
+ontMemesGouts(N1, N2) :- personne(I1, N1, _, _, _), personne(I2, N2, _, _, _), gout(I1, M1, L1, S1), gout(I2, M2, L2, S2), I1\==I2, M1==M2, L1==L2, S1==S2.
+```
+ 
+On continue par le predicat convient-physiquement(X, Y), qui peut etre lu comme X convient physiquement a Y. Cela signifie que Y recherche une personne de la taille de X, de la couleur de cheveux de X et de l'age de X.<br>
+On peut l'ecrire sous forme de modelisation logique:<br>
+&forall; X, Y ((personne(X, N1, T1, C1, A1) &and; recherche(Y, T2, C2, A2)) &and; T1=T2 &and; C1=C2 &and; A1=A2) &RightArrow; convient-physiquement(X, Y)
+
+On en conclut donc le code prolog suivant:
+```prolog
+convientPhysiquement(I1, I2) :- personne(I1, N1, T1, C1, A1), recherche(I2, T2, C2, A2), I1\==I2, T1==T2, C1==C2, A1==A2.
+```
+De meme que pour ```ontMemesGouts```, on recupere les identifiants des personnes. Si on veut recuperer leur noms, on utilisera le code suivant:
+```prolog
+convientPhysiquement(N1, N2) :- personne(I1, N1, T1, C1, A1), personne(I2, N2, _, _, _), recherche(I2, T2, C2, A2), I1\==I2, T1==T2, C1==C2, A1==A2.
+```
+<br><br><br>
+
+_<u>__Question 3 :__ En déduire le programme qui détermine les couples assortis.</u>_
+
+Dans un premier temps, nous allons nous interesser aux personnes qui conviennent aux autres. Ont dit qu'une personne X convient a une personne Y si X convient Physiquement a Y et si X et Y ont les memes gouts. On peut ecrire cela en logique de predicats comme:<br>
+&forall; X, Y (convientPhysiquement(X, Y) &and; ontMemesGouts(X, Y)) &RightArrow; convient(X, Y)
+
+Que l'on peut egalement ecrire:
+```prolog
+convient(N1, N2) :- convientPhysiquement(N1, N2), ontMemesGouts(N1, N2).
+```
+
+On peut maintenant determiner que un couple est assortie si X convient a Y et si Y convient a X. Le passage par la modelisation logique donne:<br>
+&forall; X, Y (convient(X, Y) &and; convient(Y, X)) &RightArow; assortie(X, Y)
+
+Pour terminer, On peut l'ecrire comme le code suivant:
+```prolog
+assortie(N1, N2) :- convient(N1, N2), convient(N2, N1).
+```
+
+On remarque que tres peu de personnes, dans notre base de donnee, ne sont assortie (seulement 1 couple).
+
+---
+
+### 4. _Attention à ne pas dépasser !_
+
+_<u>__Question 1 :__ Écrivez un prédicat coloriage(C1, C2, C3, C4) qui comportera deux parties. La première
+partie génère toutes les valeurs possibles de C1, C2, C3 et C4. La seconde vérifie si les colorations
+obtenues sont conformes à la carte par l’utilisation du prédicat X \== Y sur les couleurs des
+zones contiguës.</u>_
+
+```prolog
+coloriage(C1, C2, C3, C4) :- couleur(C1), couleur(C2), couleur(C3), couleur(C4), C1\==C2, C1\==C3, C1\==C4, C3\==C2, C3\==C4.
+```
+
+<br><br><br>
+
+_<u>__Question 2 :__ Reprenez ce prédicat, et modifiez le programme en déplaçant les tests de différence de couleurs le plus tôt possible dans l’écriture du prédicat, c’est-à-dire en vérifiant les différences de
+couleurs dès que celles-ci sont instanciées. Quelle en est la conséquence ?</u>_
+
+```prolog
+coloriage2(C1, C2, C3, C4) :- couleur(C1), couleur(C2), C1\==C2, couleur(C3), C1\==C3, C3\==C2, couleur(C4), C1\==C4, C3\==C4.
+```
